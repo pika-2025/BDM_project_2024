@@ -317,11 +317,23 @@ def risk_score_chart(df: pd.DataFrame) -> go.Figure:
     if 'Score_ABC' not in df.columns or 'Score_XYZ' not in df.columns:
         return go.Figure()
 
+    import numpy as np
+    
+    # Add jitter to prevent massive overlap since scores are clustered at 10, 25, 40
+    plot_df = df.copy()
+    plot_df['Jitt_ABC'] = plot_df['Score_ABC'] + np.random.uniform(-1.5, 1.5, size=len(plot_df))
+    plot_df['Jitt_XYZ'] = plot_df['Score_XYZ'] + np.random.uniform(-1.5, 1.5, size=len(plot_df))
+
     fig = px.scatter(
-        df, x="Score_ABC", y="Score_XYZ", color="Risk_Tier", size="Risk_Score",
+        plot_df, x="Jitt_ABC", y="Jitt_XYZ", color="Risk_Tier", size="Risk_Score",
         hover_name="Item",
-        color_discrete_map=COLORS['risk']
+        color_discrete_map=COLORS['risk'],
+        labels={"Jitt_ABC": "ABC Priority Score", "Jitt_XYZ": "XYZ Volatility Score"}
     )
+    
+    # Clean up axes
+    fig.update_xaxes(tickvals=[10, 25, 40], ticktext=["C (10)", "B (25)", "A (40)"])
+    fig.update_yaxes(tickvals=[10, 25, 40], ticktext=["X (10)", "Y (25)", "Z (40)"])
     
     # Label top 10 critical items
     top_10 = df.nlargest(10, 'Risk_Score')

@@ -61,13 +61,15 @@ def load_data(uploaded_sales_file=None, _force_reload=1):
             sales = pd.read_csv(uploaded_sales_file)
             try:
                 purchase = pd.read_csv('data/purchase_clean.csv')
-            except:
+            except Exception as e:
+                st.error(f"Error: {e}")
                 purchase = pd.DataFrame() # Graceful fallback
         else:
             sales = pd.read_csv('data/sales_clean.csv')
             try:
                 purchase = pd.read_csv('data/purchase_clean.csv')
-            except:
+            except Exception as e:
+                st.error(f"Error: {e}")
                 purchase = pd.DataFrame()
         
         # Ensure datetimes
@@ -425,7 +427,8 @@ elif page == "Demand Forecast":
                 base_dt = pd.to_datetime(last_month)
                 m1 = (base_dt + pd.DateOffset(months=1)).strftime('%Y-%m')
                 m2 = (base_dt + pd.DateOffset(months=2)).strftime('%Y-%m')
-            except:
+            except Exception as e:
+                st.error(f"Error: {e}")
                 m1, m2 = "Forecast 1", "Forecast 2"
                 
             fig.add_trace(go.Scatter(
@@ -448,7 +451,8 @@ elif page == "Risk Scoring":
     
     try:
         risk_df = analysis_advanced.stockout_risk_score(matrix_df, filtered_df)
-    except:
+    except Exception as e:
+        st.error(f"Error: {e}")
         risk_df = pd.DataFrame()
         
     if risk_df.empty:

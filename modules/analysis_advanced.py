@@ -233,7 +233,7 @@ def stockout_risk_score(abc_xyz_df: pd.DataFrame, sales_df: pd.DataFrame) -> pd.
     df['Risk_Tier'] = df['Risk_Score'].apply(get_tier)
     
     # Cleanup and sort
-    out_cols = ['Item', 'ABC_Class', 'XYZ_Class', 'Total_Revenue', 'Risk_Score', 'Risk_Tier']
+    out_cols = ['Item', 'ABC_Class', 'XYZ_Class', 'Total_Revenue', 'Score_ABC', 'Score_XYZ', 'Risk_Score', 'Risk_Tier']
     avail_cols = [c for c in out_cols if c in df.columns]
     
     return df[avail_cols].sort_values('Risk_Score', ascending=False).reset_index(drop=True)
