@@ -15,40 +15,40 @@ except ImportError:
 # --- Page Config & CSS ---
 st.set_page_config(
     page_title="Inventory Analytics Dashboard",
-    page_icon="📦",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 st.markdown("""
 <style>
-    /* Clean custom styling */
+    /* Executive Dark Mode Styling */
     .metric-card {
-        background-color: #ffffff;
+        background-color: #1E293B;
         padding: 1.5rem;
-        border-radius: 0.5rem;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        border: 1px solid #e5e7eb;
-        border-top: 4px solid #2563EB;
+        border-radius: 6px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        border: 1px solid #334155;
+        border-left: 5px solid #3B82F6;
         margin-bottom: 1rem;
+        transition: transform 0.2s ease-in-out;
+    }
+    .metric-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
     .metric-title {
-        color: #6B7280;
-        font-size: 0.875rem;
+        color: #94A3B8;
+        font-size: 0.85rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
     }
     .metric-value {
-        color: #111827;
-        font-size: 1.875rem;
+        color: #F8FAFC;
+        font-size: 1.95rem;
         font-weight: 700;
         margin-top: 0.5rem;
-    }
-    .header-bottom-border {
-        border-bottom: 2px solid #e5e7eb;
-        padding-bottom: 0.5rem;
-        margin-bottom: 1.5rem;
+        letter-spacing: 0.02em;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -80,7 +80,7 @@ def load_data(uploaded_sales_file=None, _force_reload=1):
         return pd.DataFrame(), pd.DataFrame()
 
 # --- Sidebar ---
-st.sidebar.title("📦 Inventory Analytics")
+st.sidebar.title("Inventory Analytics")
 st.sidebar.markdown("---")
 
 uploaded_file = st.sidebar.file_uploader("Upload Sales Data (CSV)", type="csv")
@@ -125,17 +125,17 @@ st.sidebar.markdown("---")
 page = st.sidebar.radio(
     "Navigation", 
     [
-        "🏠 Overview", 
-        "📊 ABC Analysis", 
-        "📈 XYZ Analysis", 
-        "🔀 ABC-XYZ Matrix", 
-        "💰 Profit Analysis", 
-        "👥 Customer Segments", 
-        "🚚 Supplier Analysis", 
-        "🔮 Demand Forecast", 
-        "⚠️ Risk Scoring", 
-        "🛒 Basket Analysis", 
-        "🎛️ Reorder Calculator"
+        "Overview", 
+        "ABC Analysis", 
+        "XYZ Analysis", 
+        "ABC-XYZ Matrix", 
+        "Profit Analysis", 
+        "Customer Segments", 
+        "Supplier Analysis", 
+        "Demand Forecast", 
+        "Risk Scoring", 
+        "Basket Analysis", 
+        "Reorder Calculator"
     ]
 )
 
@@ -188,8 +188,8 @@ matrix_df, pivot_df = run_matrix(abc_df, xyz_df)
 
 # --- Page Integrations ---
 
-if page == "🏠 Overview":
-    st.markdown("<h2 class='header-bottom-border'>🏠 Dashboard Overview</h2>", unsafe_allow_html=True)
+if page == "Overview":
+    st.markdown("<h2 class='header-bottom-border'>Dashboard Overview</h2>", unsafe_allow_html=True)
     if filtered_df.empty:
         st.info("No data available for the selected filters.")
     else:
@@ -230,10 +230,10 @@ if page == "🏠 Overview":
             if not abc_df.empty:
                 st.plotly_chart(charts.abc_contribution_chart(abc_df), use_container_width=True)
 
-        st.info(f"💡 **Insight:** {top_cat} is driving major revenue. {peak_m} marked the strongest sales period. Focus inventory efforts accordingly.")
+        st.info(f"**Insight:** {top_cat} is driving major revenue. {peak_m} marked the strongest sales period. Focus inventory efforts accordingly.")
 
-elif page == "📊 ABC Analysis":
-    st.markdown("<h2 class='header-bottom-border'>📊 ABC Pareto Analysis</h2>", unsafe_allow_html=True)
+elif page == "ABC Analysis":
+    st.markdown("<h2 class='header-bottom-border'>ABC Pareto Analysis</h2>", unsafe_allow_html=True)
     if abc_df.empty:
         st.info("Insufficient data for ABC Analysis.")
     else:
@@ -246,9 +246,9 @@ elif page == "📊 ABC Analysis":
         crev = abc_df[abc_df['ABC_Class'] == 'C']['Total_Revenue'].sum()
 
         c1, c2, c3 = st.columns(3)
-        c1.markdown(f"<div class='metric-card' style='border-top:4px solid #16A34A'><div class='metric-title'>Class A Items (Top 80%)</div><div class='metric-value'>{acount} Items<br><span style='font-size:1.2rem; color:gray;'>₹{arev:,.0f}</span></div></div>", unsafe_allow_html=True)
-        c2.markdown(f"<div class='metric-card' style='border-top:4px solid #2563EB'><div class='metric-title'>Class B Items (Next 15%)</div><div class='metric-value'>{bcount} Items<br><span style='font-size:1.2rem; color:gray;'>₹{brev:,.0f}</span></div></div>", unsafe_allow_html=True)
-        c3.markdown(f"<div class='metric-card' style='border-top:4px solid #D97706'><div class='metric-title'>Class C Items (Bottom 5%)</div><div class='metric-value'>{ccount} Items<br><span style='font-size:1.2rem; color:gray;'>₹{crev:,.0f}</span></div></div>", unsafe_allow_html=True)
+        c1.markdown(f"<div class='metric-card' style='border-left:5px solid #10B981'><div class='metric-title'>Class A Items (Top 80%)</div><div class='metric-value'>{acount} Items<br><span style='font-size:1.2rem; color:#64748b;'>₹{arev:,.0f}</span></div></div>", unsafe_allow_html=True)
+        c2.markdown(f"<div class='metric-card' style='border-left:5px solid #3B82F6'><div class='metric-title'>Class B Items (Next 15%)</div><div class='metric-value'>{bcount} Items<br><span style='font-size:1.2rem; color:#64748b;'>₹{brev:,.0f}</span></div></div>", unsafe_allow_html=True)
+        c3.markdown(f"<div class='metric-card' style='border-left:5px solid #F59E0B'><div class='metric-title'>Class C Items (Bottom 5%)</div><div class='metric-value'>{ccount} Items<br><span style='font-size:1.2rem; color:#64748b;'>₹{crev:,.0f}</span></div></div>", unsafe_allow_html=True)
 
         st.plotly_chart(charts.abc_pareto_chart(abc_df), use_container_width=True)
 
@@ -260,8 +260,8 @@ elif page == "📊 ABC Analysis":
         with st.expander("What is ABC Analysis?"):
             st.write("ABC Analysis is an inventory categorization technique based on the Pareto Principle (80/20 rule). It classifies items into three categories based on revenue contribution: **A** (most valuable, top 80%), **B** (moderate, next 15%), and **C** (least valuable, bottom 5%).")
 
-elif page == "📈 XYZ Analysis":
-    st.markdown("<h2 class='header-bottom-border'>📈 XYZ Demand Volatility</h2>", unsafe_allow_html=True)
+elif page == "XYZ Analysis":
+    st.markdown("<h2 class='header-bottom-border'>XYZ Demand Volatility</h2>", unsafe_allow_html=True)
     if xyz_df.empty:
         st.info("Insufficient data for XYZ Analysis.")
     else:
@@ -270,9 +270,9 @@ elif page == "📈 XYZ Analysis":
         z_items = len(xyz_df[xyz_df['XYZ_Class'] == 'Z'])
         
         c1, c2, c3 = st.columns(3)
-        c1.markdown(f"<div class='metric-card' style='border-top:4px solid #16A34A'><div class='metric-title'>Class X (Stable Demand)</div><div class='metric-value'>{x_items} Items</div></div>", unsafe_allow_html=True)
-        c2.markdown(f"<div class='metric-card' style='border-top:4px solid #2563EB'><div class='metric-title'>Class Y (Variable Demand)</div><div class='metric-value'>{y_items} Items</div></div>", unsafe_allow_html=True)
-        c3.markdown(f"<div class='metric-card' style='border-top:4px solid #DC2626'><div class='metric-title'>Class Z (Volatile Demand)</div><div class='metric-value'>{z_items} Items</div></div>", unsafe_allow_html=True)
+        c1.markdown(f"<div class='metric-card' style='border-left:5px solid #10B981'><div class='metric-title'>Class X (Stable Demand)</div><div class='metric-value'>{x_items} Items</div></div>", unsafe_allow_html=True)
+        c2.markdown(f"<div class='metric-card' style='border-left:5px solid #3B82F6'><div class='metric-title'>Class Y (Variable Demand)</div><div class='metric-value'>{y_items} Items</div></div>", unsafe_allow_html=True)
+        c3.markdown(f"<div class='metric-card' style='border-left:5px solid #F43F5E'><div class='metric-title'>Class Z (Volatile Demand)</div><div class='metric-value'>{z_items} Items</div></div>", unsafe_allow_html=True)
 
         cA, cB = st.columns(2)
         dist_df = xyz_df.groupby('XYZ_Class').size().reset_index(name='Item_Count')
@@ -284,8 +284,8 @@ elif page == "📈 XYZ Analysis":
         with st.expander("What is XYZ Analysis?"):
             st.write("XYZ Analysis categorizes inventory based on demand volatility using the Coefficient of Variation (CV). **X** items have steady demand (easy to forecast). **Y** items fluctuate (harder to forecast). **Z** items are highly erratic or sporadic.")
 
-elif page == "🔀 ABC-XYZ Matrix":
-    st.markdown("<h2 class='header-bottom-border'>🔀 Combined ABC-XYZ Matrix</h2>", unsafe_allow_html=True)
+elif page == "ABC-XYZ Matrix":
+    st.markdown("<h2 class='header-bottom-border'>Combined ABC-XYZ Matrix</h2>", unsafe_allow_html=True)
     if matrix_df.empty or pivot_df.empty:
         st.info("Insufficient data to generate combined matrix.")
     else:
@@ -314,8 +314,8 @@ elif page == "🔀 ABC-XYZ Matrix":
                 st.write(f"**Strategy:** {strategies[comb]}")
                 st.dataframe(subset[['Item', 'Total_Revenue', 'CV']].head(20), use_container_width=True)
 
-elif page == "💰 Profit Analysis":
-    st.markdown("<h2 class='header-bottom-border'>💰 Profit Margin Analysis</h2>", unsafe_allow_html=True)
+elif page == "Profit Analysis":
+    st.markdown("<h2 class='header-bottom-border'>Profit Margin Analysis</h2>", unsafe_allow_html=True)
     profit_df = run_profit(filtered_df, purchase_df)
     
     if profit_df.empty:
@@ -343,8 +343,8 @@ elif page == "💰 Profit Analysis":
             fig2 = px.histogram(profit_df, x="Avg_Margin_Pct", nbins=30, title="Profit Margin Distribution (%)", color_discrete_sequence=['#16A34A'])
             st.plotly_chart(fig2, use_container_width=True)
 
-elif page == "👥 Customer Segments":
-    st.markdown("<h2 class='header-bottom-border'>👥 Customer Segments (Retail vs Wholesale)</h2>", unsafe_allow_html=True)
+elif page == "Customer Segments":
+    st.markdown("<h2 class='header-bottom-border'>Customer Segments (Retail vs Wholesale)</h2>", unsafe_allow_html=True)
     retail_d, wholesale_d = run_segments(filtered_df)
     
     if not retail_d or not wholesale_d:
@@ -353,7 +353,7 @@ elif page == "👥 Customer Segments":
         c1, c2 = st.columns(2)
         with c1:
             st.markdown(f"""
-            <div class='metric-card' style='border-top:4px solid #0D9488'>
+            <div class='metric-card' style='border-left:5px solid #14B8A6'>
                 <h3 style='margin-top:0'>Retail Segment</h3>
                 <p><b>Revenue:</b> ₹{retail_d.get('Total_Revenue',0):,.0f}</p>
                 <p><b>Transactions:</b> {retail_d.get('Transactions',0):,}</p>
@@ -362,7 +362,7 @@ elif page == "👥 Customer Segments":
             """, unsafe_allow_html=True)
         with c2:
             st.markdown(f"""
-            <div class='metric-card' style='border-top:4px solid #7C3AED'>
+            <div class='metric-card' style='border-left:5px solid #8B5CF6'>
                 <h3 style='margin-top:0'>Wholesale Segment</h3>
                 <p><b>Revenue:</b> ₹{wholesale_d.get('Total_Revenue',0):,.0f}</p>
                 <p><b>Transactions:</b> {wholesale_d.get('Transactions',0):,}</p>
@@ -372,8 +372,8 @@ elif page == "👥 Customer Segments":
 
         st.plotly_chart(charts.customer_segment_chart(retail_d, wholesale_d), use_container_width=True)
 
-elif page == "🚚 Supplier Analysis":
-    st.markdown("<h2 class='header-bottom-border'>🚚 Supplier Dependency Analysis</h2>", unsafe_allow_html=True)
+elif page == "Supplier Analysis":
+    st.markdown("<h2 class='header-bottom-border'>Supplier Dependency Analysis</h2>", unsafe_allow_html=True)
     sup_df = run_suppliers(purchase_df)
     
     if sup_df.empty:
@@ -393,8 +393,8 @@ elif page == "🚚 Supplier Analysis":
         st.plotly_chart(charts.supplier_dependency_chart(sup_df), use_container_width=True)
         st.dataframe(sup_df, use_container_width=True)
 
-elif page == "🔮 Demand Forecast":
-    st.markdown("<h2 class='header-bottom-border'>🔮 Demand Forecast</h2>", unsafe_allow_html=True)
+elif page == "Demand Forecast":
+    st.markdown("<h2 class='header-bottom-border'>Demand Forecast</h2>", unsafe_allow_html=True)
     fcst_df = run_forecast(filtered_df)
     
     if fcst_df.empty:
@@ -440,10 +440,10 @@ elif page == "🔮 Demand Forecast":
         st.plotly_chart(fig, use_container_width=True)
         
         st.dataframe(fcst_df[fcst_df['Category'] == target_cat], use_container_width=True)
-        st.caption("⚠️ Forecast based on 3-month weighted moving average. Use as directional guidance only.")
+        st.caption("Forecast based on 3-month weighted moving average. Use as directional guidance only.")
 
-elif page == "⚠️ Risk Scoring":
-    st.markdown("<h2 class='header-bottom-border'>⚠️ Stockout Risk Scoring</h2>", unsafe_allow_html=True)
+elif page == "Risk Scoring":
+    st.markdown("<h2 class='header-bottom-border'>Stockout Risk Scoring</h2>", unsafe_allow_html=True)
     st.write("Risk Score combines ABC priority (A=High danger if out of stock) and XYZ volatility (Z=Hardest to predict availability) to rank items needing immediate attention.")
     
     try:
@@ -456,7 +456,7 @@ elif page == "⚠️ Risk Scoring":
     else:
         st.plotly_chart(charts.risk_score_chart(risk_df), use_container_width=True)
         
-        st.markdown("### 🚨 Top 20 Critical / High Risk Items")
+        st.markdown("### Top 20 Critical / High Risk Items")
         top_risk = risk_df[risk_df['Risk_Tier'].isin(['Critical', 'High'])].head(20).copy()
         
         def generate_rec(row):
@@ -468,8 +468,8 @@ elif page == "⚠️ Risk Scoring":
         top_risk['Recommendation'] = top_risk.apply(generate_rec, axis=1)
         st.dataframe(top_risk[['Item', 'ABC_Class', 'XYZ_Class', 'Risk_Score', 'Risk_Tier', 'Recommendation']], use_container_width=True)
 
-elif page == "🛒 Basket Analysis":
-    st.markdown("<h2 class='header-bottom-border'>🛒 Market Basket Analysis</h2>", unsafe_allow_html=True)
+elif page == "Basket Analysis":
+    st.markdown("<h2 class='header-bottom-border'>Market Basket Analysis</h2>", unsafe_allow_html=True)
     basket_df = run_basket(filtered_df)
     
     if basket_df.empty:
@@ -481,10 +481,10 @@ elif page == "🛒 Basket Analysis":
         st.dataframe(basket_df.head(10), use_container_width=True)
         
         top_a, top_b = basket_df.iloc[0]['Category_A'], basket_df.iloc[0]['Category_B']
-        st.info(f"💡 **Insight:** Customers who buy **{top_a}** also frequently buy **{top_b}** — consider bundling or co-placing these items to drive auxiliary sales.")
+        st.info(f"**Insight:** Customers who buy **{top_a}** also frequently buy **{top_b}** — consider bundling or co-placing these items to drive auxiliary sales.")
 
-elif page == "🎛️ Reorder Calculator":
-    st.markdown("<h2 class='header-bottom-border'>🎛️ Interactive Reorder Calculator</h2>", unsafe_allow_html=True)
+elif page == "Reorder Calculator":
+    st.markdown("<h2 class='header-bottom-border'>Interactive Reorder Calculator</h2>", unsafe_allow_html=True)
     
     if 'Item' not in filtered_df.columns:
         st.info("Item data required.")
@@ -519,13 +519,13 @@ elif page == "🎛️ Reorder Calculator":
         r1, r2, r3, r4 = st.columns(4)
         r1.markdown(f"<div class='metric-card'><div class='metric-title'>Avg Daily Demand</div><div class='metric-value'>{avg_daily:.1f}</div></div>", unsafe_allow_html=True)
         r2.markdown(f"<div class='metric-card'><div class='metric-title'>Safety Stock</div><div class='metric-value'>{safety_stock} qty</div></div>", unsafe_allow_html=True)
-        r3.markdown(f"<div class='metric-card' style='border-top:4px solid #DC2626'><div class='metric-title'>Reorder Point</div><div class='metric-value'>{reorder_point} qty</div></div>", unsafe_allow_html=True)
-        r4.markdown(f"<div class='metric-card' style='border-top:4px solid #16A34A'><div class='metric-title'>Suggested Order (EOQ)</div><div class='metric-value'>{eoq} qty</div></div>", unsafe_allow_html=True)
+        r3.markdown(f"<div class='metric-card' style='border-left:5px solid #F43F5E'><div class='metric-title'>Reorder Point</div><div class='metric-value'>{reorder_point} qty</div></div>", unsafe_allow_html=True)
+        r4.markdown(f"<div class='metric-card' style='border-left:5px solid #10B981'><div class='metric-title'>Suggested Order (EOQ)</div><div class='metric-value'>{eoq} qty</div></div>", unsafe_allow_html=True)
 
         if current_stock <= reorder_point:
-            st.warning(f"⚠️ ACTION REQUIRED: Current stock ({current_stock}) is below Reorder Point ({reorder_point}). Order {eoq} units immediately.")
+            st.warning(f"ACTION REQUIRED: Current stock ({current_stock}) is below Reorder Point ({reorder_point}). Order {eoq} units immediately.")
         else:
-            st.success(f"✅ Stock level healthy. Reorder when stock hits {reorder_point} units.")
+            st.success(f"Stock level healthy. Reorder when stock hits {reorder_point} units.")
 
         # Simple projection chart
         days = list(range(1, 31))

@@ -6,15 +6,15 @@ from plotly.subplots import make_subplots
 
 # Consistent color palette
 COLORS = {
-    'primary': '#2563EB',    # Blue
-    'success': '#16A34A',    # Green
-    'warning': '#D97706',    # Amber
-    'danger': '#DC2626',     # Red
-    'purple': '#7C3AED',     # Purple
-    'teal': '#0D9488',       # Teal
-    'abc': {'A': '#16A34A', 'B': '#2563EB', 'C': '#D97706'},
-    'xyz': {'X': '#16A34A', 'Y': '#2563EB', 'Z': '#DC2626'},
-    'risk': {'Low': '#16A34A', 'Medium': '#D97706', 'High': '#DC2626', 'Critical': '#7C3AED'}
+    'primary': '#3B82F6',    # Corporate Blue (Tailwind Blue 500)
+    'success': '#10B981',    # Emerald 500
+    'warning': '#F59E0B',    # Amber 500
+    'danger': '#F43F5E',     # Rose 500
+    'purple': '#8B5CF6',     # Violet 500
+    'teal': '#14B8A6',       # Teal 500
+    'abc': {'A': '#10B981', 'B': '#3B82F6', 'C': '#64748B'},  # Slate 500 for C
+    'xyz': {'X': '#10B981', 'Y': '#3B82F6', 'Z': '#F43F5E'},
+    'risk': {'Low': '#10B981', 'Medium': '#F59E0B', 'High': '#F97316', 'Critical': '#F43F5E'}
 }
 
 def monthly_trend_chart(df: pd.DataFrame) -> go.Figure:
@@ -60,7 +60,7 @@ def monthly_trend_chart(df: pd.DataFrame) -> go.Figure:
         xaxis_title="Month",
         yaxis_title="Revenue",
         hovermode="x unified",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -90,7 +90,7 @@ def category_bar_chart(df: pd.DataFrame) -> go.Figure:
         title="Revenue by Category",
         xaxis_title="Total Revenue",
         yaxis_title="Category",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -125,7 +125,7 @@ def abc_pareto_chart(df: pd.DataFrame) -> go.Figure:
     fig.update_layout(
         title="ABC Pareto Analysis",
         xaxis_title="Items (Sorted by Revenue)",
-        template="plotly_white",
+        
         showlegend=False,
         margin=dict(l=40, r=40, t=60, b=40)
     )
@@ -145,14 +145,14 @@ def abc_contribution_chart(df: pd.DataFrame) -> go.Figure:
     total_rev = df['Total_Revenue'].sum()
     
     fig = px.pie(
-        df, values='Total_Revenue', names='ABC_Class', hole=0.6,
+        df, values='Total_Revenue', names='ABC_Class', hole=0.7,
         color='ABC_Class', color_discrete_map=COLORS['abc']
     )
     
     fig.update_layout(
         title="ABC Revenue Contribution",
         annotations=[dict(text=f"Total<br>₹{total_rev:,.0f}", x=0.5, y=0.5, font_size=16, showarrow=False)],
-        template="plotly_white",
+        
         margin=dict(l=20, r=20, t=60, b=20)
     )
     return fig
@@ -166,7 +166,7 @@ def xyz_distribution_chart(df: pd.DataFrame) -> go.Figure:
         color='XYZ_Class', color_discrete_map=COLORS['xyz'],
         title="XYZ Volatility Distribution (Item Count)"
     )
-    fig.update_layout(template="plotly_white", margin=dict(l=20, r=20, t=60, b=20))
+    fig.update_layout( margin=dict(l=20, r=20, t=60, b=20))
     return fig
 
 def cv_violin_chart(df: pd.DataFrame) -> go.Figure:
@@ -181,7 +181,7 @@ def cv_violin_chart(df: pd.DataFrame) -> go.Figure:
     fig.update_layout(
         title="Demand Volatility (CV) Distribution by XYZ Class",
         xaxis_title="XYZ Class", yaxis_title="Coefficient of Variation (CV)",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -225,7 +225,7 @@ def matrix_heatmap(pivot_df: pd.DataFrame) -> go.Figure:
         xaxis_title="XYZ (Volatility)",
         yaxis_title="ABC (Value)",
         yaxis_autorange="reversed", # A at top
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -250,7 +250,7 @@ def profit_margin_chart(df: pd.DataFrame) -> go.Figure:
         title="Profitability Matrix by Item",
         xaxis_title="Total Revenue (₹)",
         yaxis_title="Average Profit Margin (%)",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     # Ensure size is reasonable
@@ -279,7 +279,7 @@ def customer_segment_chart(retail_data: dict, wholesale_data: dict) -> go.Figure
         xaxis_title="Month",
         yaxis_title="Revenue (₹)",
         barmode='group',
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -303,7 +303,7 @@ def supplier_dependency_chart(df: pd.DataFrame) -> go.Figure:
         title="Supplier Spend & Dependency",
         xaxis_title="Total Spend (₹)",
         yaxis_title="Supplier",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     # Add a visual threshold line for 30% if we mapped it along the X axis - but X is spend.
@@ -337,7 +337,7 @@ def risk_score_chart(df: pd.DataFrame) -> go.Figure:
         title="Stockout Risk Profile Matrix",
         xaxis_title="ABC Value Priority Score",
         yaxis_title="XYZ Volatility Priority Score",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
@@ -368,7 +368,7 @@ def basket_heatmap(df: pd.DataFrame) -> go.Figure:
         title="Market Basket Co-occurrence Heatmap",
         xaxis_title="Category A",
         yaxis_title="Category B",
-        template="plotly_white",
+        
         margin=dict(l=40, r=40, t=60, b=40)
     )
     return fig
