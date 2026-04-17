@@ -1,4 +1,41 @@
-og_data
+# Environments
+.env
 .venv
-__pycache__
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Original and Raw Data
+og_data/
+raw_data/
+# Ignore all CSVs if you don't want any data tracked (Wait, README says data/purchase_clean.csv is tracked, so let's not ignore all CSVs, just specific raw ones, but og_data/ is already here)
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# MacOS / Linux / Windows system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Output / Logs
 out.txt
+*.log

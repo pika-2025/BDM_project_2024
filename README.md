@@ -2,10 +2,10 @@
 
 > *A data-driven inventory management system built on 6 months of real transaction data from a plumbing supplies retail/wholesale business*
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
+![Python]
+![Streamlit]
+![Pandas]
+![Plotly]
 
 **Live Demo:** https://kapi-bdmproject.streamlit.app/
 
