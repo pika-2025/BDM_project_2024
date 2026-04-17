@@ -2,10 +2,7 @@
 
 > *A data-driven inventory management system built on 6 months of real transaction data from a plumbing supplies retail/wholesale business*
 
-![Python]
-![Streamlit]
-![Pandas]
-![Plotly]
+Python | Streamlit | Pandas | Plotly
 
 **Live Demo:** https://kapi-bdmproject.streamlit.app/
 
